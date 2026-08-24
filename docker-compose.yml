@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      - "mongodb://mongo:27017"
+    volumes:
+      - .:/app
+      - "node_modules://app/node_modules"
+    depends_on:
+      - mongo
+  mongo:
+    image: mongo:8
+    ports:
+      - "27017:27017"
+    volumes:
+      - "mongo_data://data/db"
+volumes:
+  node_modules:
+  mongo_data:
